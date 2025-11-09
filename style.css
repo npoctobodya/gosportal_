@@ -1,0 +1,243 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: block;
+    margin: 0;
+    padding: 0;
+    background-color: #e9ecef;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    opacity: 0.7;
+    animation: ani 300ms forwards;
+    transform: translateY(-1vh);
+}
+  
+  @keyframes ani {
+    0% {opacity: 0.7; transform: translateY(-1vh);}
+    100% {opacity: 1; transform: translateY(0);}
+  }
+
+button {
+    max-width: 500px;
+}
+
+.navbar {
+    background-color: #343a40;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.search-container input[type="text"] {
+    padding: 8px;
+    border: 1px solid #ced4da;
+    border-radius: 8px;
+    width: 300px;
+    outline: none;
+}
+
+.container {
+    padding: 10px;
+    margin: 10px 10px 10px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+h1, h2 {
+    color: #343a40;
+}
+
+h2 a {
+    color: #343a40;
+    text-decoration: none;
+}
+
+h2 a:hover {
+    color: #343a40;
+    text-decoration: underline;
+}
+
+h2 a:visited {
+    color: #343a40;
+}
+
+.search-container {
+    position: relative;
+    display: inline-block;
+    width: 300px;
+    /* Такая же ширина как у search-list */
+}
+
+#search {
+    width: 100%;
+    padding: 8px;
+    box-sizing: border-box;
+}
+
+.search-list {
+    position: absolute;
+    top: 85%;
+    left: 0;
+    width: 99.5%;
+    max-height: 300px;
+    overflow-y: auto;
+    background: white;
+    border: 1px solid #ccc;
+    border-top: none;
+    border-radius: 0 0 4px 4px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: none;
+}
+
+.search-list li a {
+    display: block;
+    padding: 8px 12px;
+    color: #333;
+    text-decoration: none;
+}
+
+.search-list li a:hover {
+    background-color: #f5f5f5;
+}
+
+.footer {
+    background-color: #343a40;
+    color: white;
+    text-align: center;
+    padding: 35px 0px;
+    bottom: 0;
+    margin-top: auto;
+}
+
+.buttons button:hover, .navbar button:hover {
+    transform: scale(0.95); 
+}
+
+.buttons {
+    display: flex; 
+    justify-content: space-around; 
+    padding: 10px 0px 30px;
+    background-color: #343a40;
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);     
+}
+
+.buttons img{
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+}
+
+.buttons button {
+    color: white;
+    border: none;
+    padding: 0;
+}
+
+.navbar button {
+    height: 30px;
+    background-color: white;
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.edit-form {
+    display: none;
+    margin-top: 15px;
+}
+
+.edit-form input {
+    width: calc(100% - 22px);
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.blackButton {
+    font-size: 0.95em;
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    background-color: rgb(51, 51, 51);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.blackButton:hover {
+    background-color: rgb(71, 71, 71);
+}
+
+.buttons_acc {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+@media (max-width: 780px) {
+    .navbar {
+        flex-direction: column;
+    }
+
+    .search-container {
+        padding: 20px 0px 20px 0px;
+        width: 100%;
+    }
+
+    .search-list {
+        position: absolute;
+        top: 65%; /* Располагаем прямо под полем поиска */
+        left: 0;
+        width: 99.5%; /* Такая же ширина как у search-container */
+        max-height: 300px;
+        overflow-y: auto;
+        background: white;
+        border: 1px solid #ccc;
+        border-top: none; /* Убираем верхнюю границу для плавного соединения */
+        border-radius: 0 0 4px 4px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        z-index: 1000;
+        display: none; /* Скрываем по умолчанию */
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .navbar a {
+        font-size: calc(100% - 5px);
+        border-radius: 8px;
+        cursor: pointer;
+        margin-left: 5px;
+        transition: background-color 0.3s;
+    }
+    
+    .buttons{
+        flex-wrap: wrap; 
+    }
+
+    .buttons button {
+        color: white;
+        border: none;
+        padding: 0;
+    }
+
+    .buttons img{
+        width: 30px;
+        height: 30px;
+    }
+
+    .search-container input[type="text"] {
+        width: calc(100% - 20px);
+        outline: none;
+    }
+}
